@@ -1,2 +1,8 @@
-# orbit-observatory-145
-Ryan Vo | 94 specialist Blender skills for Cursor, Claude Code, Kiro &amp; Codex -> MCP-powered production pipeline from blockout to engine export.
+# orbit-observatory-145 — Ryan Vo
+
+Current version: `1.0.0`.
+
+> Work in progress. This checkpoint may be incomplete or fail tests. See PLAN.md and STATUS.md before use.
+
+
+Maintainer: Ryan Vo <ryandtvo@gmail.com>
