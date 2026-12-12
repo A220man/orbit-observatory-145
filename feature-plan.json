@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "current_feature": "mcp-config-platform-fix",
+  "features": [
+    {
+      "id": "mcp-config-platform-fix",
+      "title": "MCP config platform fix: generate platform-appropriate .mcp.json",
+      "status": "in_progress",
+      "acceptance": [
+        "CLI tool can read an .mcp.json and detect Windows-only cmd /c wrappers",
+        "CLI tool can rewrite command to platform-appropriate form (uvx direct on macOS/Linux, cmd /c on Windows)",
+        "Output validates as valid JSON .mcp.json structure",
+        "Dry-run mode shows changes without modifying file"
+      ],
+      "implementation": [
+        "src/orbit_observatory/cli.py - main entry point",
+        "src/orbit_observatory/config.py - config parsing and rewriting logic"
+      ],
+      "tests": [
+        "tests/test_cli.py - CLI integration tests",
+        "tests/test_config.py - config parsing unit tests"
+      ]
+    }
+  ]
+}

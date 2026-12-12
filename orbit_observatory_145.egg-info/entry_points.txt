@@ -1,0 +1,2 @@
+[console_scripts]
+orbit-observatory-145 = orbit_observatory.cli:main
