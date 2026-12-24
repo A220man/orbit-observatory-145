@@ -182,3 +182,58 @@ def test_multiple_servers():
     result = normalize_command_for_platform(config)
     assert result["mcpServers"]["blender"]["command"] == "uvx"
     assert result["mcpServers"]["blender-director"]["command"] == "uvx"
+
+
+def test_is_platform_normalized_windows_wrapper_on_linux():
+    """Test that config with Windows wrapper is not normalized on Linux."""
+    config = {
+        "mcpServers": {
+            "blender": {
+                "command": "cmd",
+                "args": ["/c", "uvx", "--python", "3.11", "blender-mcp"],
+            }
+        }
+    }
+    from orbit_observatory.config import is_platform_normalized
+    result = is_platform_normalized(config)
+    assert result is False, f"Expected False (has Windows wrapper on Linux), got {result}"
+
+
+def test_is_platform_normalized_already_uvx_on_linux():
+    """Test that config without Windows wrapper is normalized on Linux."""
+    config = {
+        "mcpServers": {
+            "blender": {
+                "command": "uvx",
+                "args": ["--python", "3.11", "blender-mcp"],
+            }
+        }
+    }
+    from orbit_observatory.config import is_platform_normalized
+    result = is_platform_normalized(config)
+    assert result is True, f"Expected True (no Windows wrapper on Linux), got {result}"
+
+
+def test_is_platform_normalized_windows_wrapper_on_windows_mock():
+    """Test that config with Windows wrapper is normalized on Windows (mocked)."""
+    import sys
+    # Save original platform
+    original_platform = sys.platform
+    try:
+        # Mock platform to Windows
+        import unittest.mock as mock
+        with mock.patch("sys.platform", "win32"):
+            config = {
+                "mcpServers": {
+                    "blender": {
+                        "command": "cmd",
+                        "args": ["/c", "uvx", "--python", "3.11", "blender-mcp"],
+                    }
+                }
+            }
+            from orbit_observatory.config import is_platform_normalized
+            result = is_platform_normalized(config)
+            assert result is True, f"Expected True (has Windows wrapper on Windows), got {result}"
+    finally:
+        # Restore original platform (not strictly needed for process exit)
+        pass
